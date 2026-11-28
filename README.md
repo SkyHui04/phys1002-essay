@@ -1,6 +1,15 @@
 # The most massive stars in young star clusters
 
-This repository contains the analysis and supporting evidence for a PHYS1002 research essay written in the style of *Monthly Notices of the Royal Astronomical Society*. It asks how well models of stellar sampling describe the relation between the most massive star in a young cluster ($m_{\max}$) and the cluster's stellar mass ($M_{\rm ecl}$). In particular, it tests how much of the apparent shortfall in $m_{\max}$ at high cluster masses can be explained by which clusters were included in the published catalogue or by the use of an assumed initial mass function (IMF) to estimate cluster masses.
+## Course context
+
+This paper was written for PHYS1002 at the Hong Kong University of Science and Technology (HKUST). The course's AI-assisted research essay assignment required two submissions:
+
+1. A [research paper](research-paper.pdf) that poses a research question, makes an original contribution supported by evidence and prior literature, and follows the standards of a chosen journal. This paper uses *Monthly Notices of the Royal Astronomical Society* (MNRAS) as its writing model.
+2. A [research note](research-notes.pdf) that explains the research problem and the student's contribution, justifies the target journal and paper length, documents the AI tools and prompts used, and discusses at least two substantive revisions.
+
+## Research question
+
+How well do models of stellar sampling describe the relation between the most massive star in a young cluster ($m_{\max}$) and the cluster's stellar mass ($M_{\rm ecl}$)? The analysis tests how much of the apparent shortfall in $m_{\max}$ at high cluster masses can be explained by which clusters were included in the published catalogue or by the use of an assumed initial mass function (IMF) to estimate cluster masses.
 
 ## Main findings
 
