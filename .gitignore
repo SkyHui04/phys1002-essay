@@ -28,9 +28,6 @@ Thumbs.db
 
 # Course submission copies and LaTeX build files
 /PHYS1002_Research_Essay_Guidelines.pdf
-/latex/notes/
-/latex/paper/main.tex
-/latex/paper/main.pdf
 /latex/paper/supporting-materials.zip
 /latex/**/*.aux
 /latex/**/*.bbl

@@ -1,0 +1,251 @@
+% From the project root, run `latexmk -cd -pdf latex/paper/main.tex` to include BibTeX.
+\RequirePackage{fix-cm}
+\documentclass[fleqn,usenatbib]{mnras}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[section]{placeins} % Prevents floats from crossing section boundaries
+
+\graphicspath{{../../figures/}{figures/}}
+\hypersetup{pdftitle={Maximum stellar masses in young clusters: model comparison and the deficit at high cluster masses},pdfauthor={Hui Hoi Hung}}
+
+\newcommand{\mecl}{M_{\mathrm{ecl}}}
+\newcommand{\mmax}{m_{\mathrm{max}}}
+\newcommand{\mup}{M_{\mathrm{up}}}
+\newcommand{\msun}{\mathrm{M}_{\odot}}
+
+\title[Maximum stellar masses in young clusters]{Maximum stellar masses in young clusters: model comparison and the deficit at high cluster masses}
+\author[H. H. Hui]{Hui Hoi Hung\\
+PHYS1002 research essay --- SID: 20961781}
+\date{}
+\pubyear{2026}
+
+\begin{document}
+\raggedbottom
+\label{firstpage}
+\maketitle
+
+\begin{abstract}
+We reanalyse the Weidner et al. young-cluster compilation to assess where maximum stellar masses depart from stochastic sampling predictions. The largest deficit relative to a fixed canonical initial mass function (IMF) occurs above a cluster stellar mass of $10^3\,\msun$. The 55 clusters in this range have a median conditional percentile of 0.079; the median of a uniform percentile distribution is 0.5. At fixed covariates, a catalogue-inclusion probability that increases with maximum stellar mass cannot shift the population median of these percentiles downwards. Applying the catalogue's IMF-based mass estimator to simulated clusters and using cluster-specific mass uncertainties reduces the gap to 0.5 by 22 per cent; applying the estimator at fixed bandwidth reduces it by 4 per cent. In a separate hierarchical comparison of 120 clusters aged at most 5 Myr, stochastic sampling with a cluster-mass-dependent upper IMF limit has the largest marginal likelihood, with a Bayes factor of $1.36\times10^5$ relative to stochastic sampling from a universal IMF. Refitting above $10^3\,\msun$ gives a factor of 1.19 between these models. None of the fitted models, including a deterministic relation with scatter and a universal-IMF model with age drift, meets the preregistered high-mass predictive criterion. The model comparison therefore yields little evidence to distinguish the two stochastic prescriptions in the mass range where the fixed-IMF discrepancy is largest.
+\end{abstract}
+
+\begin{keywords}
+methods: statistical -- stars: formation -- stars: luminosity function, mass function -- galaxies: star clusters: general
+\end{keywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+The stellar initial mass function (IMF) describes the distribution of stellar masses at birth. Its upper tail governs how often a newly formed population contains stars capable of producing strong ionizing radiation, winds and, eventually, core-collapse supernovae. Because these stars are rare, stochastic sampling can produce substantial variation in these contributions among clusters of similar stellar mass. An alternative is that the conditions that set a cluster's total stellar mass also regulate the masses of its most massive members. The relation between the mass of the most massive star, $\mmax$, and the total stellar mass of its host cluster, $\mecl$, provides an observational test of these hypotheses in resolved young populations.
+
+An increasing relation is expected under a universal IMF because the probability of drawing at least one star above a given mass increases with the number of draws. The location, dispersion and shape of the conditional distribution of maxima can therefore help distinguish sampling prescriptions. A steeper high-mass IMF slope reduces the probability of sampling massive stars, whereas a lower ceiling excludes masses above that ceiling. These changes can yield similar distributions of maxima over a limited range of cluster masses. In a strictly deterministic prescription, each cluster mass corresponds to a single birth maximum; observational uncertainties and deviations from the idealized relation can broaden the observed distribution. Stochastic sampling with a mass-dependent ceiling retains variation below the ceiling \citep{Cervino2013a,Weidner2014}. We reserve $\mup$ for the upper limit of the parent IMF and $\mmax$ for a realized maximum.
+
+Early comparisons distinguished several ways to sample stellar masses, including random draws at fixed membership, mass-constrained sampling and stochastic sorted sampling \citep{WeidnerKroupa2006}. \citet{Weidner2010} found directional departures from a random-sampling median in both intermediate- and high-mass groups. Using their larger compilation, \citet[][hereafter W13]{Weidner2013} rejected a random-sampling reference based on distances from the simulated mean relation in the logarithmic mass plane. \citet{Yan2023} reported lower dispersion than predicted by their stochastic simulations under their adopted sample and uncertainty assumptions. Low dispersion and downward displacement are distinct features of the conditional distribution: observed maxima can cluster closely around the predicted median or have substantial dispersion around a median below the prediction. We use conditional percentiles to determine where the downward displacement is largest in W13.
+
+Conditional probabilities for maximum stellar masses have been used to test a stellar upper limit \citep{OeyClarke2005} and to assess sampling and completeness at fixed cluster membership \citep{MaschbergerClarke2008}. In the latter study, searches beginning with a known massive star preferentially populated the upper conditional tail. W13 specified target criteria, but its compilation combines studies with different observing strategies. We therefore examine the dependence of catalogue inclusion on maximum stellar mass that would be required to shift the conditional median downwards. A separate difficulty is that many values of $\mecl$ are extrapolated from incomplete stellar counts using an assumed IMF. The count and the maximum are derived from the same stellar population, so the conditional comparison at the tabulated mass depends on the procedure used to estimate that mass \citep{Cervino2013a,Cervino2013b,Yan2023}.
+
+We investigate whether the sampling model with the strongest evidence across W13 also accounts for the deficit at high cluster masses. We first locate the discrepancy relative to a fixed canonical IMF and test two observational explanations. We then compare hierarchical models conditional on the tabulated cluster mass, both across the full young sample and within mass-restricted subsets. The primary fits are restricted to young clusters because evolution can alter the identity and mass of the most massive member between birth and observation.
+
+\citet{MaschbergerClarke2008} addressed selection with a completeness cut, and \citet{Cervino2013a,Cervino2013b,Yan2023} identified the dependence of inferred cluster mass on the assumed IMF. We build on that work by testing whether monotone catalogue inclusion can shift the W13 median percentile in the observed direction and by applying the W13 census estimator to simulated populations. The latter comparison separates the change due to the estimator from the change due to cluster-specific mass uncertainties. We also evaluate whether the prescription favoured by the full catalogue remains favoured where the discrepancy is largest. This distinction matters because a model can improve predictions for lower-mass clusters while retaining a systematic discrepancy at high cluster mass.
+
+\section{Data and sample}
+\label{sec:data}
+
+We transcribed W13 Table 4 and Appendix B of \citet[][hereafter MC08]{MaschbergerClarke2008} from the authors' arXiv \LaTeX\ sources. The W13 catalogue is predominantly Galactic and includes some other Local Group regions. It combines literature estimates of the stellar mass of a young region and the mass of its most massive member. The maximum is often assigned from the spectral type of that member; some maxima are adopted directly from the literature. W13 extrapolate total stellar masses from censuses where possible and otherwise retain literature masses. Throughout, $\mecl$ denotes the catalogue's estimate of stellar mass without gas. The estimates need not refer to a uniform dynamical aperture or to precisely the same stage of cluster evolution.
+
+The source tables contain 139 W13 and 86 MC08 entries. For nested apertures of the same W13 region, we retain the entry with the largest tabulated $\mecl$. For repeated MC08 measurements we retain the entry with the most complete membership information. These rules leave 127 W13 and 77 MC08 objects. The fixed-IMF baseline uses all 127 W13 objects, 55 with tabulated $\mecl>10^3\,\msun$. We also test the 61 retained objects flagged by W13 as having lower uncertainties and the 110 with $\mecl>50\,\msun$. The latter restriction assesses the sensitivity of the pooled test to the inclusion of low-mass objects and does not define a completeness limit.
+
+Of the retained W13 objects, 125 have both a usable maximum-mass uncertainty and a tabulated age. We use the upper bound when the catalogue reports an age range. The primary hierarchical fits use the 120 objects with ages $\leq5$ Myr, including 50 above $10^3\,\msun$. This restriction is intended to limit age-dependent changes in the maximum; 5 Myr is an analysis threshold. The age sensitivity analysis also fits a systematic change in the maximum with age, retaining the five older objects. The baseline, inclusion and mass-estimator tests use the full 127-object sample to provide a common reference for those comparisons.
+
+MC08 tabulate membership rather than cluster mass; we estimate cluster masses by multiplying membership by $0.36\,\msun$. We identify 24 matches using standardized names and known aliases. Among matched objects the median MC08/W13 ratio is 1.43 for maximum stellar masses and 0.58 for cluster masses. The catalogue values retain their original apertures, calibrations and membership definitions. MC08 also lack comparable ages and individual mass uncertainties and contribute only one cluster above $10^3\,\msun$ on the adopted mass scale. We analyse MC08 separately to assess sensitivity to the choice of catalogue; its overlap with W13 and limited high-mass coverage preclude an independent test of the deficit.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Conditional percentiles under a fixed IMF}
+\label{sec:pit}
+
+If the stellar IMF has cumulative distribution function $F_\star$, the maximum of $N$ independent draws has cumulative probability $F_\star(m)^N$ at mass $m$. Conditioning on the realized stellar mass requires the joint distribution of the maximum and the sum. We simulate $5\times10^5$ clusters, drawing integer memberships from a distribution proportional to $N^{-2}$ on $10\leq N\leq10^6$. For each cluster we record the maximum and sum of the stellar masses. The adopted W13 IMF is a continuous piecewise power law with $\mathrm{d}N/\mathrm{d}m\propto m^{-\alpha_j}$ in segment $j$, with $(\alpha_1,\alpha_2,\alpha_3)=(0.30,1.30,2.35)$ in order of increasing stellar mass. The breaks are at 0.08 and $0.5\,\msun$, and the distribution spans 0.01 to $150\,\msun$. The alternatives in Appendix~\ref{app:robustness} vary the IMF slope or lower mass limit. We adopt $150\,\msun$ as the reference ceiling; empirical upper-limit estimates depend on the stellar models and populations analysed \citep{Figer2005,Crowther2010}.
+
+For cluster $i$, we estimate $u_i=F_0(m_{\mathrm{max},i}\mid M_{\mathrm{ecl},i})$ as the weighted fraction of simulated clusters whose maximum does not exceed the observed value. A Gaussian kernel weights simulated cluster masses by their proximity to the observed mass in $\log_{10}(\mecl/\msun)$. The common bandwidth is 0.249 dex, obtained from the median quoted fractional cluster-mass uncertainty via $\log_{10}(1+0.77)$. The baseline uses the tabulated $\mmax$ without propagating its uncertainty; the hierarchical fits include that uncertainty. Percentiles are estimated without mass bins. Under a correctly specified continuous conditional distribution, the probability integral transform (PIT) is uniform; low values of $u_i$ place the observed maximum in the lower tail. We use a one-sample Kolmogorov--Smirnov (KS) test to summarize deviations from uniformity across the sample, and $\Delta=\operatorname{median}(u_i\mid M_{\mathrm{ecl},i}>10^3\,\msun)$ to quantify the direction and magnitude of the high-mass discrepancy on the percentile scale. We assess calibration with inferred masses separately.
+
+\subsection{Catalogue inclusion at fixed covariates}
+\label{sec:selection}
+
+Let $S(m,\boldsymbol{x})$ denote the probability of inclusion for a cluster with maximum $m$ and covariates $\boldsymbol{x}$, and let $p_0(m\mid\boldsymbol{x})$ be the unselected reference density. At fixed covariates the selected conditional density is proportional to $S(m,\boldsymbol{x})p_0(m\mid\boldsymbol{x})$. If inclusion depends only on the covariates, the inclusion probability cancels on normalization. If inclusion increases with $m$, selection shifts the conditional population distribution towards higher maxima and hence higher percentiles relative to the unselected reference (Appendix~\ref{app:selection}). The result allows finite-sample fluctuations. The reference assumes no residual dependence on age or distance at fixed cluster mass; selection on either variable could affect the mass-conditioned percentiles if that assumption fails.
+
+We specify a logistic inclusion function of the standardized log maximum and fit extensions with interactions between that predictor and cluster mass, age and distance. We compare priors that allow inclusion to increase or decrease with the maximum with priors that enforce a non-decreasing inclusion probability at each observed covariate setting. The likelihood is normalized over the simulated joint distribution of cluster mass and maximum stellar mass at each observed age and distance. The analysis tests these inclusion functions without estimating absolute completeness against an independently enumerated parent population.
+
+\subsection{Forward modelling the census mass estimator}
+\label{sec:estimator}
+
+For a census of $N_{\mathrm{obs}}$ stars in a mass window $[m_l,m_h]$, W13 extrapolate to a total stellar mass of
+\begin{equation}
+  \widehat M = N_{\mathrm{obs}}\,\frac{\langle m\rangle}{F_\star(m_h)-F_\star(m_l)},
+  \label{eq:census}
+\end{equation}
+where $\langle m\rangle$ is the mean stellar mass under the adopted IMF. If the census reports the total stellar mass in the window, we divide that mass by the corresponding IMF mass fraction. We use the census-based method when the reconstructed cluster mass agrees with the tabulated value within 0.15 dex. For each such object, we apply its census window to the simulated stars, estimate the simulated cluster mass and use that mass to condition the distribution of maxima. This procedure preserves the dependence between the mass estimate and the maximum because both are derived from the same simulated stellar population. For other objects the reference uses the sum of the simulated stellar masses.
+
+We evaluate each simulated mass definition (the sum or the census estimate) using both a common bandwidth and cluster-specific bandwidths. For entries treated as census-based, the latter follow the catalogue's uncertainty prescription, including count uncertainties where available and bounds motivated by contamination and unresolved binaries. The median bandwidth for these entries is 0.301 dex. The four combinations distinguish the effects of changing the conditioning variable and changing the treatment of mass uncertainty. We report the fractional reduction in the difference between the nominal uniform median and the observed statistic, $(\Delta_{\rm corr}-\Delta_{\rm base})/(0.5-\Delta_{\rm base})$, where $\Delta_{\rm base}$ is the baseline value and $\Delta_{\rm corr}$ is the value under the modified procedure. To assess calibration we simulate catalogues conditional on the observed masses and census limits using the estimator-consistent reference.
+
+\subsection{Hierarchical models and comparison criteria}
+\label{sec:models}
+
+The hierarchical likelihood specifies the distribution of observed $y=\log_{10}(\mmax/\msun)$ conditional on tabulated $x=\log_{10}(\mecl/\msun)$ and its uncertainty. Within each model the IMF parameters and additional scatter $\sigma_{\rm int}$ are shared across clusters. H0 assumes stochastic sampling from a universal IMF with free high-mass slope $\alpha$ and ceiling $\mup$. H1 assigns a deterministic central relation at latent mass $M$ by solving $(M/\langle m\rangle)[1-F_\star(m)]=1$ for the mass above which one star is expected. We use this relation with scatter as a proxy for deterministic optimal sampling; H1 does not implement a sequential sorted-sampling algorithm. H2 assumes stochastic sampling with a ceiling evaluated at each tabulated cluster mass:
+\begin{equation}
+ \log_{10}(\mup/\msun)=\log_{10}(M_{\rm up,0}/\msun)+\beta(x-3).
+ \label{eq:ceiling}
+\end{equation}
+The reference mass $M_{\rm up,0}$ is the ceiling at $\mecl=10^3\,\msun$, and $\beta=0$ recovers H0. The H0-age variant shifts the predicted log maximum by $-\eta\log_{10}(t/\mathrm{Myr})$, with $\eta\geq0$. Age trends in older open clusters motivate this phenomenological shift \citep{Zhou2026}. Selection-only models are analysed separately (Section~\ref{sec:selection}).
+
+For H0 and H2, we approximate the conditional distributions using simulated populations on a grid in $(\alpha,\log_{10}(\mup/\msun))$ and Gaussian smoothing in $x$ with object-specific bandwidths. H1 integrates its deterministic curve over a Gaussian cluster-mass uncertainty without weighting by the mass distribution of the simulated population. Each model convolves the predicted distribution in $y$ with a Gaussian of variance $\sigma_{y,i}^2+\sigma_{\rm int}^2$, where $\sigma_{y,i}$ is the quoted maximum-mass uncertainty converted to dex. We use independent priors (Appendix~\ref{app:robustness}). The likelihoods are conditional on the observed cluster masses and do not incorporate the census reconstruction.
+
+We estimate marginal likelihoods by nested sampling with \textsc{dynesty} \citep{Speagle2020} and report their ratios as Bayes factors relative to H0 on the same data. Each marginal likelihood averages the likelihood over the specified parameter prior. We fit the full young sample and mass-restricted subsets. To assess predictive adequacy, at each posterior draw we compute the observed conditional percentiles under the model, including measurement uncertainties, and record their high-mass median $\Delta_{\rm pp}$ and pooled KS $p$-value. The preregistered criterion requires the median over posterior draws to be at least 0.434 for $\Delta_{\rm pp}$ and greater than 0.05 for the pooled KS $p$-value (25 November 2026; Section~6 of the model-comparison analysis plan in the supporting archive). In the estimator test, 0.434 is approximately one nominal standard error below 0.5 for the 55 high-mass clusters. Because these diagnostics use the data on which the models were fitted, the pooled KS $p$-values provide a descriptive measure of calibration.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{The strongest fixed-IMF deficit is at high mass}
+
+Across all 127 W13 clusters the canonical reference gives a median percentile of 0.235 and a KS statistic of 0.308 (nominal $p=3.2\times10^{-11}$). For each of the four fixed IMF conventions, we tested five bandwidths and two sample restrictions. All 28 tests yield nominal $p<10^{-3}$ and median percentiles below 0.5. The direction of the discrepancy is consistent across these specifications, although its magnitude varies with bandwidth. These tests concern the specified fixed IMFs; the model with a free slope and ceiling is assessed separately.
+
+The deficit increases across the examined cluster-mass ranges (Fig.~\ref{fig:baseline}). Below $100\,\msun$, the observed maxima are close to the canonical prediction on the stellar-mass scale. At $100$--$10^3\,\msun$, the median percentile is approximately 0.35 in the discretized reference used for the inclusion analysis. Above $10^3\,\msun$, the median is 0.079, and 69 per cent of the 55 observed maxima are below the one-sixth quantile of their reference distributions. The median ratio of observed maximum mass to predicted median maximum mass is approximately 0.46, corresponding to a difference of $-0.34$ dex. Varying the reference IMF reduces the magnitude of this difference by at most approximately 0.17 dex. In MC08 the pooled excess of large percentiles is concentrated among the low-mass clusters.
+
+\begin{figure}
+ \centering
+ \includegraphics[width=\columnwidth]{fig1_baseline.pdf}
+ \caption{Maximum stellar mass versus tabulated cluster stellar mass in W13. Curves and shaded bands show the medians and central two-thirds intervals for simulated stochastic populations under each indicated IMF. The dotted diagonal marks $\mmax=\mecl$. The curves are computed in mass bins for display; the conditional percentiles are estimated using mass kernels for individual clusters.}
+ \label{fig:baseline}
+\end{figure}
+
+\subsection{Effect of monotone inclusion on conditional percentiles}
+
+For each draw from the selection prior, we compute the median of the predicted conditional medians across the 55 high-mass clusters. For both the simple monotone threshold and its mass-interaction extension, the fifth percentile of this statistic over prior draws is approximately 0.50 across all three prior widths. The corresponding Bayes factors relative to the reference without selection range from $3.3\times10^{-5}$ to 0.049. When the slope constraint is removed from the simple logistic model with unit prior width, the estimated slope is $-3.21$ with a central 68 per cent interval of $[-3.60,-2.85]$. The fitted inclusion probability thus favours systems with smaller maxima at fixed cluster mass. With interactions, the effective slope can be negative even when the main effect is positive. Among the draws constrained only by coefficient signs, every draw that yielded a predicted median as low as the observed value on the selection grid (0.081) had a negative effective slope for at least one sampled covariate setting.
+
+The unconstrained fits also underestimate the median reference percentile in the $100$--$10^3\,\msun$ interval: 0.24--0.25 compared with the observed 0.354. The inclusion analysis tests detection or targeting mechanisms in which a greater maximum stellar mass favours inclusion of the region. Biases in stellar membership or identification within included clusters, and selection mechanisms that primarily reduce dispersion, are outside this test.
+
+\subsection{Effect of census-based mass estimates and uncertainties}
+
+The census reconstruction reproduces 104 of 114 tabulated masses with census information to within 0.15 dex. Of the 55 objects above $10^3\,\msun$, 51 satisfy this criterion. At fixed bandwidth, applying the census estimator to the simulated clusters increases $\Delta$ from 0.079 to 0.098, reducing the difference from 0.5 by about 4 per cent. Cluster-specific mass uncertainties alone increase $\Delta$ to 0.142. Combining the two changes increases $\Delta$ to 0.171 (bootstrap 95 per cent interval $[0.108,0.203]$), a reduction of about 22 per cent in the difference from 0.5. The change from using cluster-specific uncertainties alone is larger than the change from applying the estimator alone. These percentages quantify sensitivity to the adopted procedures; they do not partition the astrophysical causes of the discrepancy.
+
+Simulations under the estimator-consistent null give a median of 0.427 for the baseline statistic and 0.487 for the statistic with both adjustments, with central 90 per cent ranges of $[0.315,0.551]$ and $[0.388,0.613]$, respectively (Fig.~\ref{fig:estimator}). The baseline statistic is therefore shifted downwards relative to the nominal uniform benchmark even under this null. The adjusted observed median remains below the simulated central range and the preregistered threshold of 0.434. The pooled KS test after both adjustments gives a nominal $p=3.0\times10^{-4}$ across all 127 clusters. The median comparison concerns the high-mass subset; the pooled KS statistic includes departures across the full mass range.
+
+\begin{figure*}
+ \centering
+ \includegraphics[width=\textwidth]{fig5_circularity.pdf}
+ \caption{Effect of IMF-based cluster-mass estimation on conditional percentiles. (a) Reconstructed versus tabulated masses for objects with census information. The census estimator is applied to simulations for objects whose masses agree within 0.15 dex. (b) Observed high-mass median percentiles and simulated null intervals under the baseline (M0), cluster-specific uncertainties alone (middle row), and both estimator and uncertainty adjustments (M1). (c) Empirical cumulative distributions of conditional percentiles for the 55 high-mass clusters under M0 and M1. The diagonal denotes a uniform distribution.}
+ \label{fig:estimator}
+\end{figure*}
+
+\subsection{Relative evidence and high-mass predictive adequacy}
+
+On the full young sample, the Bayes factors relative to H0 are $1.36\times10^5$ for H2 and 23.4 for H1 (Table~\ref{tab:comparison}). In leave-one-cluster-out maximum a posteriori refits, the paired predictive log-score differences relative to H0 are $9.11\pm3.38$ for H2 and $1.05\pm5.00$ for H1 (estimated standard errors). The scores support the relative advantage of H2 on held-out clusters under this point-estimate comparison. In H2, the posterior median for $\beta$ is 0.295 (central 68 per cent credible interval $[0.259,0.327]$). The H2 ceiling at the pivot mass has a median of $38\,[34,42]\,\msun$, and the constant H0 ceiling has a median of $87\,[76,101]\,\msun$ (central 68 per cent intervals in brackets). The fitted upper limits and IMF slopes covary within models (Fig.~\ref{fig:bayes}).
+
+The ranking changes in the mass-specific refits. Among the 50 clusters above $10^3\,\msun$, the Bayes factors relative to H0 are 1.19 for H2 and 0.035 for H1. For the 70 clusters at or below $10^3\,\msun$, they are 2094 and 168, respectively. Restricting the sample to $\mecl>100\,\msun$ gives a Bayes factor of 203 for H2 relative to H0, indicating that the full-sample preference is not confined to the lowest-mass objects. The subset fits estimate parameters separately, so the product of their Bayes factors is not the Bayes factor for the pooled fit. The near-unity Bayes factor above $10^3\,\msun$ indicates little relative evidence for either stochastic model over the other under the adopted priors.
+
+\begin{table*}
+ \centering
+ \caption{Bayes factors and diagnostics for the hierarchical models. Bayes factors are relative to H0 fitted to the same sample. Both diagnostic columns summarize the fits to all 120 young W13 clusters. For each posterior draw, $\Delta_{\rm pp}$ is computed on the 50 high-mass objects and the pooled KS $p$-value on all 120. The table reports medians over draws; brackets give the 16th and 84th percentiles. Dashes indicate that the model was not fitted to the subset.}
+ \label{tab:comparison}
+ \begin{tabular}{lccccc}
+ \toprule
+ & \multicolumn{3}{c}{Bayes factor versus H0} && \\
+ \cmidrule(lr){2-4}
+ Model & All (120) & $\mecl\leq10^3\,\msun$ (70) & $\mecl>10^3\,\msun$ (50) & $\Delta_{\rm pp}$ & Pooled KS $p$ \\
+ \midrule
+ H0     & 1 & 1 & 1 & $0.408\,[0.362,0.448]$ & 0.052 \\
+ H1     & 23.4 & 168 & 0.035 & $0.419\,[0.365,0.482]$ & 0.350 \\
+ H2     & $1.36\times10^5$ & 2094 & 1.19 & $0.389\,[0.348,0.441]$ & 0.589 \\
+ H0-age & 1.88 & --- & --- & $0.403\,[0.364,0.449]$ & 0.058 \\
+ \bottomrule
+ \end{tabular}
+\end{table*}
+
+H2 has the largest median pooled KS $p$-value (0.589), while its posterior median $\Delta_{\rm pp}$ is 0.389. H1 has the highest posterior median $\Delta_{\rm pp}$ (0.419). All four medians are below 0.434, and each central 68 per cent posterior interval includes the threshold. In the high-mass subset refits, the medians are 0.421 for H0, 0.427 for H1 and 0.420 for H2. Thus no fitted model meets the criterion, although the full-sample intervals show uncertainty in the size of the shortfall. The fitted-model percentiles and the adjusted fixed-reference percentiles are based on different samples and conditional distributions, so their difference cannot be attributed to a further adjustment of the W13 mass estimator.
+
+To assess sensitivity to the fixed reference, we simulated 300 catalogues with slopes and ceilings drawn from the H0 priors and evaluated each against the fixed canonical IMF. The resulting high-mass median percentiles have a central 90 per cent range of $[0.004,0.865]$; the observed value of 0.096 on the same young sample lies at the 41st percentile of the simulated distribution. Changes in the parent IMF can therefore yield low median percentiles under the canonical reference even when sampling remains stochastic and the IMF is universal within each catalogue. This simulation does not calibrate a test of the fitted composite H0.
+
+\begin{figure*}
+ \centering
+ \includegraphics[width=\textwidth]{fig6_bayes.pdf}
+ \caption{Hierarchical fits to the 120 young W13 clusters. (a) Posterior draws and covariance ellipses for the high-mass IMF slope and log upper mass (the pivot ceiling for H2). (b) Prior and posterior distributions of H2's slope $\beta$. (c) Posterior medians and central 68 per cent intervals of $\Delta_{\rm pp}$ evaluated on the 50 high-mass objects. Bayes factors are relative to H0 on the full young sample. The vertical line at 0.434 denotes the median-percentile component of the adequacy criterion. (d) Cumulative distributions of the PIT pooled across clusters and posterior draws. The diagonal denotes a uniform distribution.}
+ \label{fig:bayes}
+\end{figure*}
+
+With all 125 eligible W13 objects, the age-drift model has a Bayes factor of 2.49 relative to H0 and a posterior median $\Delta_{\rm pp}$ of 0.392, below the adequacy threshold. Among clusters above $10^3\,\msun$ in the age-restricted sample, the H0 conditional percentiles are negatively associated with age (Spearman $\rho=-0.38$). This association is descriptive because it is based on the fitted sample. In the separate MC08 analysis, the Bayes factor for H2 relative to H0 is 0.45. This catalogue does not reproduce the strong preference for H2 in W13, although the two samples differ in mass coverage and treatment of measurement uncertainties.
+
+\section{Discussion}
+\label{sec:discussion}
+
+The fixed-reference test identifies where W13 maxima are systematically low relative to the canonical IMF and quantifies the sensitivity of the discrepancy to the tested observational effects. The hierarchical comparison additionally allows the IMF slope, ceiling and scatter to vary. Among the models fitted to the full young sample, the evidence favours a mass-dependent ceiling; the preference is stronger below $10^3\,\msun$ than above it. The high-mass refits provide little evidence to distinguish the two stochastic models. The inferred positive dependence of the ceiling on cluster mass is conditional on the likelihood and the tabulated mass scale. It does not establish an environmental upper bound on individual stellar masses or determine the galaxy-integrated IMF.
+
+The maximum stellar mass alone does not determine the masses of the next most massive members or the differences between them. A steeper high-mass IMF slope, a lower IMF ceiling and preferential loss of the most massive star can each lower observed maxima, although they need not produce the same distribution of the remaining high-mass stars. Simulations show that ejections, collisions and stellar evolution can alter the maximum at a given cluster mass, with effects depending on density, binaries and the remaining massive members \citep{OhKroupa2012}. For example, ejecting the most massive star would change the observed maximum only slightly if the second most massive member has nearly the same mass. Testing ejection in W13 would require specifying the initial population and modelling how age and the observed aperture affect retention. The fitted log-age drift does not describe those processes explicitly.
+
+Observational systematics may affect the ranking. The estimator check uses the canonical IMF both to generate stellar populations and to infer cluster masses; a different parent IMF could alter the relation among the census count, total stellar mass and maximum. Some literature masses cannot be reconstructed, and agreement for the census-based masses tests consistency with the reported procedure rather than the accuracy of the mass estimates. The monotone inclusion test does not address upper-tail biases associated with membership assignment, unresolved multiplicity or stellar-mass calibration. Published cluster ages and uncertainties are heterogeneous, and the differences between matched W13 and MC08 objects indicate sensitivity to catalogue construction. The stochastic and deterministic models also differ in how they incorporate cluster-mass uncertainty: the stochastic models use the simulated mass distribution, whereas the deterministic model integrates over a Gaussian error distribution directly. The reported Bayes factors are conditional on these likelihood specifications.
+
+Studies using integrated observables probe different properties of the upper IMF. \citet{Jung2023} found the trend of integrated $L_{\mathrm{H}\alpha}/M_{\rm cl}$ with cluster mass in young LEGUS systems consistent with a universal upper IMF. Using substantially the same data, \citet{Zinnkann2026} found better agreement for optimal sampling than for a mass-stopped stochastic prescription in a binned comparison, although the nominal $p$-value for their preferred model was still approximately $10^{-4}$. The LEGUS analyses use integrated ionizing emission and photometrically inferred cluster masses. Bayesian analyses of resolved stellar mass measurements and colour--magnitude diagrams provide complementary constraints on the mass function \citep{Dib2014,Li2026}. Comparing these results directly with the W13 maximum-mass analysis would require forward models for the respective observables.
+
+A more discriminating high-mass test would combine independent estimates of cluster mass with a documented stellar census and a defined parent sample. Uniform mass estimates for several of the most massive members, with uncertainties in membership and multiplicity accounted for, could help distinguish changes in the upper IMF from loss of the most massive member. A forward model could predict census counts and the masses of the most massive members jointly, while accounting for age-dependent evolution and catalogue selection.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+The largest deficit relative to stochastic sampling from the fixed canonical IMF in W13 occurs above $10^3\,\msun$. The tested monotone inclusion model cannot shift the population median percentile in the direction of the observed deficit. Applying the census estimator and cluster-specific mass uncertainties to simulated clusters reduces the percentile gap by about 22 per cent; the estimator alone at fixed bandwidth reduces it by about 4 per cent.
+
+In separate hierarchical fits, the stochastic model with a mass-dependent upper IMF limit has the largest marginal likelihood across the 120 young clusters, but nearly the same marginal likelihood as universal-IMF sampling above $10^3\,\msun$. After fitting the IMF parameters and scatter, none of the models meets the preregistered adequacy criterion: all four posterior medians fall below the threshold of 0.434. All four central 68 per cent intervals include the threshold, so the size of the remaining shortfall is uncertain. Independent cluster-mass estimates and measurements of several of the most massive members could help distinguish changes in the upper IMF from loss of the most massive star.
+
+\section*{Acknowledgements}
+Generative AI was used via OpenCode for research planning, literature and code assistance (including DeepSeek V4.1 Flash Free in the early stages), and manuscript drafting and editing (GPT-6.2 Sol via GitHub Copilot). The author selected the research question, directed the analysis and requested checks of the data and IMF implementation. Reported numerical results were checked against the analysis outputs, and statements about previous work were checked against the literature audit. Prompts and substantive revisions are documented separately for PHYS1002.
+% Update the disclosure after the author's review of the draft and verification of other tool use.
+
+\section*{Data availability}
+The source data are available in Table 4 of \citet{Weidner2013} (\href{https://arxiv.org/abs/1306.1229}{arXiv:1306.1229}) and Appendix B of \citet{MaschbergerClarke2008} (\href{https://arxiv.org/abs/0808.4089}{arXiv:0808.4089}). The accompanying \texttt{supporting-materials.zip} contains the derived catalogue, cluster-level percentiles, model-comparison tables, dated analysis plans and analysis scripts. Its README identifies the data and outputs supporting each principal result and gives reproduction instructions.
+
+\bibliographystyle{mnras}
+\bibliography{references}
+
+\appendix
+
+\section{Direction of selection at fixed covariates}
+\label{app:selection}
+
+Fix $\boldsymbol{x}$ and let $U$ be the continuous conditional percentile under the unselected reference, so that $U$ is uniform. Write the inclusion probability on this scale as $s(u)$, with positive integrated inclusion probability. The selected cumulative distribution is
+\begin{equation}
+ G(u)=\frac{\int_0^u s(v)\,\mathrm{d}v}{\int_0^1 s(v)\,\mathrm{d}v}.
+\end{equation}
+If $s$ is constant in $u$, then $G(u)=u$. If it is non-decreasing, its average on $[0,u]$ is no larger than its average on $[0,1]$, so $G(u)\leq u$. The inequality is preserved when averaging over selected covariate settings. It concerns a population distribution and does not give a deterministic bound for a finite catalogue's sample median.
+
+The logistic fits use Gaussian coefficient priors with dispersion $\tau=0.5$, 1 or 2 on standardized predictors. With cluster mass interactions, for example, the slope with respect to the standardized log maximum is $a_m+a_{mM}z_M$. The monotone restriction applies to that slope at each observed covariate setting, not just to $a_m$. In recovery tests, 20 null catalogues gave a median unconstrained slope estimate of $-0.35$ (minimum $-1.27$), compared with $-3.21$ in W13 for the corresponding simple model. Simulated thresholds with positive slope 1.5 were recovered at 1.41--1.63. These tests check bias and sensitivity under the simulated inclusion process; the directional argument does not depend on precise recovery of the coefficients.
+
+\section{IMF, prior and recovery checks}
+\label{app:robustness}
+
+The four fixed-reference IMFs share a ceiling of $150\,\msun$. They comprise the canonical W13 IMF, a variant with high-mass slope 2.30 \citep{Kroupa2001}, a variant with the canonical slopes and a lower bound of $0.10\,\msun$, and a single Salpeter power law over $0.10$--$150\,\msun$ \citep{Salpeter1955}. Their mean stellar masses are 0.3601, 0.3838, 0.6113 and $0.3559\,\msun$, respectively. For the canonical slopes with a lower bound of $0.10\,\msun$, dividing $10^3\,\msun$ by the mean stellar mass gives approximately 1636 stars. The one-sixth, median and five-sixths quantiles of the maximum at this membership are 25.8, 47.1 and $89.9\,\msun$, consistent with the W13 reference. With both census estimation and cluster-specific uncertainties applied, the high-mass median percentile ranges from 0.131 to 0.225 across the four IMFs. The illustrative IMF with slope 2.7 above $1\,\msun$ is shown in Fig.~\ref{fig:baseline} and is not included in the 28 robustness tests.
+
+\begin{table}
+ \centering
+ \caption{Independent priors for conditional model fitting. Gaussian means and standard deviations are listed before truncation. For H2 the ceiling parameter refers to the pivot at $10^3\,\msun$.}
+ \label{tab:priors}
+ \begin{tabular}{lcc}
+ \toprule
+ Parameter & Distribution & Support \\
+ \midrule
+ $\alpha$ & Gaussian $(2.35,0.15)$ & $[2.00,2.70]$ \\
+ $\log_{10}(\mup/\msun)$ & Uniform & $[1.30,2.50]$ \\
+ $\sigma_{\rm int}$ (dex) & Gaussian $(0,0.20)$ & $[0,0.60]$ \\
+ $\beta$ (H2) & Gaussian $(0,0.30)$ & $[-0.50,1.00]$ \\
+ $\eta$ (H0-age) & Gaussian $(0,0.15)$ & $[0,0.60]$ \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The stochastic densities are interpolated on a grid of nine slope and 38 log-ceiling nodes. The log-ceiling grid extends down to 0.70 to accommodate low cluster-specific ceilings; implied values beyond the grid are clipped, a limitation particularly relevant to extrapolation at low cluster mass. H1 integrates the mass error by 40-node Gauss--Hermite quadrature. W13 logarithmic uncertainty estimates have a floor of 0.02 dex. In MC08 we approximate mass errors from the counts, set individual $y$ errors to 0.02 dex, and use a shared scatter with uniform prior on $[0.05,0.80]$ dex. Table~\ref{tab:priors} gives the independent priors for the W13 fits.
+
+For the primary comparison, nested sampling and importance sampling give log marginal likelihoods within 0.26 of one another. Reweighting the young-sample posterior under alternative priors for $\alpha$ or $\sigma_{\rm int}$ gives H2-to-H0 Bayes factors between $1.07\times10^5$ and $1.58\times10^5$. We assess parameter recovery using 48 synthetic catalogues with the W13 observational design, 12 for each generating parameter set. When H0 is fitted to H0 simulations, the absolute mean biases in the maximum a posteriori estimates do not exceed 0.023 in $\alpha$ or 0.028 dex in the log ceiling. When H2 is fitted to catalogues generated with $\beta=0.27$, the mean estimate is 0.219 (standard deviation across catalogues 0.095). Fitting H0 to these same H2 simulations increases the estimated $\alpha$ by 0.159 and the estimated log ceiling by 0.283 dex relative to the generating values. These simulations assess parameter recovery under the adopted design; they do not calibrate Bayes factors or assess coverage of posterior intervals.
+
+\bsp
+\label{lastpage}
+\end{document}

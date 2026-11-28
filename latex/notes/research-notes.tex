@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{needspace}
+\usepackage[skip=0.36\baselineskip plus 1pt]{parskip}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={PHYS1002 research note},
+  pdfauthor={Hui Hoi Hung}
+}
+\renewcommand{\thesection}{\Alph{section}.}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+
+\DefineVerbatimEnvironment{Prompt}{Verbatim}{
+  fontsize=\small,
+  breaklines,
+  breaksymbolleft={},
+  breaksymbolright={}
+}
+\newcommand{\promptheading}[2]{%
+  \Needspace{5\baselineskip}%
+  \par\noindent\hypertarget{prompt-#1}{\textbf{#1. #2}}\par\nopagebreak
+}
+\newcommand{\promptref}[1]{\hyperlink{prompt-#1}{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries PHYS1002 Research Note\par}
+  \medskip
+  \textbf{Hui Hoi Hung} \quad \textbf{Student ID:} 20961781\par
+  \smallskip
+  \textbf{Paper:} Maximum stellar masses in young clusters: model comparison and the deficit at high cluster masses
+\end{center}
+
+\section{Scientific problem and contribution}
+
+My paper asks which stellar-mass sampling model best describes the relation between the most massive star in a young Galactic cluster, \(m_{\max}\), and the cluster's stellar mass, \(M_{\rm ecl}\). It also asks how much of the deficit in \(m_{\max}\) above \(10^3\,M_\odot\), relative to random sampling from a fixed canonical initial mass function (IMF), survives two observational checks. This distinction matters because larger clusters can contain more massive stars simply by drawing more stars from the same IMF. A limit that changes with cluster mass would imply a different account of how massive stars form.
+
+I began with the course topic of the upper stellar mass limit. With more experience in probability, Monte Carlo methods and programming than in astronomy, I asked the AI to compare feasible questions and check whether the necessary data were published. The tables in Weidner et al.\ (2013, W13) and Maschberger \& Clarke (2008, M\&C) made a reanalysis possible. I required a novelty check before coding. Earlier studies had already tested random sampling, so I shifted the question to what the catalogues could distinguish. After correcting the baseline analysis, I focused on the mass range where the deficit was strongest and where many cluster masses are themselves inferred using an assumed IMF.
+
+M\&C had already used conditional percentiles and a completeness cut; Cerviño et al.\ (2013) and Yan et al.\ (2023) had already noted the problem with IMF-dependent mass inference. My analysis tests a monotone rule for including clusters in W13 and applies a reconstruction of the W13 census estimator to simulated clusters. The tested inclusion rule moves the median in the opposite direction to the observed deficit. The estimator and revised mass-error treatment together close about 22\% of the baseline gap; the estimator alone closes about 4\%.
+
+Zinnkann et al.\ (2026) found better relative agreement for optimal sampling in LEGUS using integrated H\(\alpha\) luminosity per unit cluster mass. Using individual stellar maxima, I asked whether the model ranked highest overall could also reproduce the high-mass deficit. A cluster-mass-dependent upper IMF limit has the strongest evidence in the W13 sample aged at most 5 Myr, but is effectively tied with universal-IMF random sampling at high masses. The central estimates of all four fitted models' high-mass median percentiles fall below the prespecified threshold of 0.434, and their central 68\% intervals include it (paper, Fig.~3c). Independent cluster masses and measurements of several of the most massive members could help distinguish the explanations.
+
+\section{Target journals and proposed length}
+
+I considered \emph{Monthly Notices of the Royal Astronomical Society} (MNRAS), \emph{Astronomy \& Astrophysics} (A\&A) and \emph{The Astrophysical Journal} (ApJ), all of which publish original astrophysical research. I chose an \textbf{MNRAS Paper} as the model for the course manuscript because the closest Galactic-cluster precedents appeared there. \href{https://doi.org/10.1093/mnras/stt1002}{Weidner et al.\ (2013, 434, 84--101)} shows how to present the catalogue and sampling problem; \href{https://doi.org/10.1111/j.1365-2966.2008.13903.x}{Maschberger \& Clarke (2008, 391, 711--717)} gives a more compact example centred on selection and interpretation. A\&A was the runner-up: \href{https://doi.org/10.1051/0004-6361/202556969}{Zinnkann et al.\ (2026, 709, A4)} addresses the same debate through integrated luminosities rather than individual stellar maxima. ApJ was also suitable in scope, but the MNRAS articles provided more direct templates for this analysis.
+
+The \href{https://academic.oup.com/mnras/pages/general_instructions}{MNRAS author instructions} call for concise Papers and set no page limit for that article type. I treated the lengths of the two published Papers as guides to the amount of explanation a study can justify. A five-page Letter would have left less room to explain the catalogue, both observational checks, and why the preferred model overall fails to settle the high-mass question. The manuscript uses the journal's \texttt{mnras} class, a one-paragraph abstract, keywords, author--year citations and a Data availability statement.
+
+I proposed about \textbf{4,000 main-text words}, with a working range of 3,500--4,500. The final manuscript has \textbf{4,039 main-text words} on the same basis: Introduction through Conclusions, excluding the abstract, captions, tables, references and appendices. Its 212-word abstract is counted separately, and the complete PDF is seven pages. The final length let me keep the two observational checks and the model comparison in the main text.
+
+\section{AI tools and prompts}
+
+I used two models through OpenCode. The free \textbf{DeepSeek V4.1 Flash Free} model (\nolinkurl{opencode/deepseek-v4.1-flash-free}) helped compare topics, check data and prior work, and implement the baseline, selection and mass-estimation analyses and the initial Bayesian fits. Its daily usage limit interrupted the hierarchical analysis twice: I sent the same resume prompt on both occasions (\promptref{P5.2}). The paid \textbf{GPT-6.2 Sol} model (\nolinkurl{github-copilot/gpt-6.2-sol}) took over during that phase, checked and corrected diagnostics, and then helped with full-text verification, the reference ledger, journal selection and drafting. The session records identify its default setting for the diagnostic handoff and full-text audit and its \texttt{high} setting for manuscript drafting. Python and the sampling libraries ran the calculations, ADS and arXiv supplied bibliographic records and source texts, and LaTeX/BibTeX and TeXcount supported the manuscript build and length check.
+
+I used \texttt{AGENTS.md} to give sessions a short starting context and to set rules for access to additional files. For longer tasks, I asked the assistant to clarify choices, write a plan in \texttt{temp/} and update it as work progressed. For example, before the hierarchical fits I chose the primary age cut with a separate age-drift check and Bayes factors with held-out prediction as a cross-check (\promptref{P5.1}). Recording those choices made it possible to continue the same analysis after the interruptions.
+
+Three prompt sequences show how I evaluated the work. I asked, ``For the Weidner+2013 Fig. 1 vs Table 1 reproduction discrepancy, is it costly to resolve it on our own?'' (\promptref{P2.2}). The assistant traced the discrepancy to the IMF implementation; I then asked for the full rerun (\promptref{P2.3}). That exchange changed the paper's random-sampling baseline (D1). My next check asked whether the selection finding was supported or contradicted by the existing literature (\promptref{P3.2}). The assistant compared the catalogues by mass, and I requested changes to the documented interpretation (\promptref{P3.3}; D2 and the paper's selection results). Finally, I commissioned a full-text audit and asked for an annotated bibliography and a check of our claims (\promptref{P6.3}). A later rubric review helped identify where the manuscript needed a more direct comparison with prior work (\promptref{P8.7}--\promptref{P8.9}; D3 and the paper's Introduction).
+
+The appendix groups the recorded prompts and follow-ups by stage. It distinguishes clarification choices from typed messages and identifies gaps in the early record.
+
+\section{Iteration and research decisions}
+
+I initially planned to test random sampling using published cluster data and simulations. The novelty check shifted the emphasis to what the catalogues could distinguish. Three subsequent decisions changed the numerical baseline, the scope of the selection result, and how the manuscript stated its contribution.
+
+\subsection*{D1. Questioning a result that appeared to overturn a published finding}
+
+The first analysis suggested that Weidner et al.'s rejection of random sampling depended on the choice of IMF: one implementation gave a \(p\)-value of 0.19 while another gave a very small value. I was cautious about using that contrast to challenge an established result. I first asked for more qualified wording, then asked the assistant to compare the depth of our validation with a sample research paper without researching its topic (\promptref{P2.1}). That comparison made an unresolved problem harder to dismiss: our implementation could not reproduce a published benchmark in W13.
+
+The discrepancy had been treated as a caveat. I asked how costly it would be to resolve (\promptref{P2.2}). In checking the W13 source and our code, the assistant found that the code had normalized each power-law segment separately instead of making the IMF continuous at the breaks. That gave too few low-mass stars and an inflated mean stellar mass. At a fixed cluster mass, the simulation therefore predicted too few stars and too low a maximum. The assistant also found that we had misread a supposed published IMF variant. After the correction, the code reproduced W13's mean stellar mass, predicted star count and maximum-mass quantiles together.
+
+I requested a full robustness rerun (\promptref{P2.3}). The rejection survived across the tested conventions, so I withdrew the claim that it depended on the choice of IMF. The corrected analysis located the strongest deficit at high cluster masses. That result gave the paper a different question: whether catalogue inclusion or the IMF-dependent mass estimates could account for the remaining deficit.
+
+\subsection*{D2. Revising what the selection analysis could conclude}
+
+The initial interpretation compared the pooled M\&C percentile with the low median percentile of high-mass W13 clusters. Here a percentile measures where an observed stellar maximum lies in the random-sampling prediction at that cluster's reported mass. I asked the assistant to check the interpretation against the existing literature review (\promptref{P3.2}). It then split the M\&C results by mass and found that the high pooled percentile was driven mainly by low-mass objects. Under the adopted mass conversion, M\&C had only one cluster above \(10^3\,M_\odot\), compared with 55 in the W13 baseline. I directed the assistant to revise the documented interpretation (\promptref{P3.3}); the M\&C result became a check on sensitivity to catalogue choice.
+
+A separate feasibility test also changed what counted as a plausible inclusion mechanism. Restricting individual coefficient signs still allowed candidate inclusion functions with interactions to favour smaller \(m_{\max}\) for some clusters. The analysis plan was amended before the final fit to require that, at fixed covariates, inclusion probability could only stay constant or rise with \(m_{\max}\). That restriction gave the test a physical interpretation: preferential inclusion of clusters with larger maxima shifts the conditional distribution up. I retained the conclusion about the \emph{median} deficit under this tested mechanism. Whether selection changes the dispersion remained a separate question.
+
+\subsection*{D3. Checking the paper's claims against full texts}
+
+Before drafting, I gave the assistant the provisional conclusion and asked whether it could obtain the relevant full texts (\promptref{P6.1}). Once access was established, I commissioned an audit limited to priority sources and papers supporting specific claims (\promptref{P6.3}). I requested both an annotated bibliography and a separate claim audit so the statements proposed for the paper could be traced to the sources. The reference ledger I commissioned later documented the bibliographic checks separately (\promptref{P6.6}).
+
+One correction mattered for how I described the contribution. The working context treated the published rejection as confined to high-mass clusters. The audit found that Weidner, Kroupa \& Bonnell (2010, \S3.2) had reported significant departures at intermediate and high masses. The defensible claim was that our conditional reanalysis of W13 located the \emph{strongest} deficit above \(10^3\,M_\odot\). I later asked for a rubric review of the manuscript and approved a more direct comparison with prior work using the existing evidence (\promptref{P8.7}--\promptref{P8.9}). As a result, the Introduction distinguishes the specific tests we added from ideas and methods that earlier studies had already established.
+
+\clearpage
+\phantomsection
+\pdfbookmark[1]{Appendix: Verbatim prompt record}{prompt-appendix}
+\section*{Appendix: Verbatim prompt record}
+
+The entries below reproduce the messages as recorded in the eight session summaries in \nolinkurl{doc/ai-log-summaries/}. Line wrapping is for typesetting. Clarification form selections are labelled separately. The early summaries preserve some requests only in paraphrase; these are identified as such. Phase numbers in the prompt labels correspond to the session summaries.
+
+\subsection*{1. Topic selection}
+
+\promptheading{P1.1}{Understand the brief}
+\begin{Prompt}
+Read project-guidelines.md to understand the project requirement. Just understand the content for now. Do not starting researching or writing the essay.
+\end{Prompt}
+
+\promptheading{P1.2}{Suggest research directions}
+\begin{Prompt}
+Let's start with topic selection. First, as a beginner, I dont know what type of topics to choose or what directions I should take, such that I can produce an original piece of research work. Second, I wish the topic I choose is tailored to my own skillset, which I have noted down in `project-guidelines.md`. Please guide me to take my first step in this project. thx xoxo
+\end{Prompt}
+
+\promptheading{P1.3}{Compare the four options}
+\begin{Prompt}
+Before I decide, I wish to see a breakdown of the four suggested topics: (1) the proposed research question, (2) the work / research required, (3) how it relates to my skills, (4) other important things about the topic, if any.
+\end{Prompt}
+
+\promptheading{P1.4}{Explain the options and identify gaps}
+\begin{Prompt}
+Before I commit, I want you to explain all four of these topics in laymen term. I assume I have sufficient undergraduate-level computer science and math knowledge, high-school level physics knowledge, and common sense non-academic level astronomy knowledge. Also try to (breifly) sell it to me why it's an interesting topic. Also identify what gaps exist in current research that our paper can contribute to.
+\end{Prompt}
+
+\promptheading{P1.5}{Reply to a structured question}
+\begin{Prompt}
+Still undecided
+\end{Prompt}
+
+\promptheading{P1.6}{Check data availability}
+\begin{Prompt}
+I think I am leaning towards Upper stellar mass. Help me quickly check the availability of key data for such analysis.
+\end{Prompt}
+
+\promptheading{P1.7}{Prepare a handoff (ellipsis in the summary)}
+\begin{Prompt}
+Right now, I want you to summarise our session so that I can continue the literature review work on another session...
+\end{Prompt}
+
+\subsection*{2. Novelty, data and baseline}
+
+\promptheading{P2.1}{Compare the work with a sample paper}
+\begin{Prompt}
+Please read [PDF 1], which is considered a good sample. Without doing external research on their topic, validate if what we are doing is of similar length, depth, research ambition of the other paper.
+\end{Prompt}
+
+\promptheading{P2.2}{Ask about the reproduction discrepancy}
+\begin{Prompt}
+For the Weidner+2013 Fig. 1 vs Table 1 reproduction discrepancy, is it costly to resolve it on our own?
+\end{Prompt}
+
+\promptheading{P2.3}{Rerun the robustness tests}
+\begin{Prompt}
+re-run the full robustness suite under the corrected IMF to see whether anything else survives
+\end{Prompt}
+
+\promptheading{P2.4}{Record how the question changed}
+\begin{Prompt}
+Before you do more, make an entry to ai-log-summaries about this session (all works made since topic was finalised). Document how our topics was pivoted multiple times, how I questioned our confidence to challenge the original paper, and where we stand at this point.
+\end{Prompt}
+
+\emph{Earlier requests retained only in paraphrase:} I asked for a plain-language account of the work and findings, a restated thesis, a one-paragraph pitch, a section plan with paragraph summaries, and an introductory draft. The summary does not give the original wording of those messages.
+
+\subsection*{3. Catalogue selection}
+
+\promptheading{P3.1}{Start the selection analysis}
+\begin{Prompt}
+Read AGENTS.md, understand the project. Then, from remaining tasks, start executing Gate 3 — the selection model as a long task. Ask me if any clarification is needed.
+\end{Prompt}
+\emph{Clarification choices (verbatim labels):}
+\begin{Prompt}
+Code + results + memo (Recommended)
+pip install emcee
+W13 only, M&C as sanity note (Recommended)
+Generic N(0,tau^2), tau varied (Recommended)
+\end{Prompt}
+
+\promptheading{P3.2}{Check the finding against the literature review}
+\begin{Prompt}
+Please verify if this finding is supported or contradicted by existing literature. First check `doc/old-contexts/1-literature-review-context.md` for evidence and then report to me.
+\end{Prompt}
+
+\promptheading{P3.3}{Revise the documentation and defer the full-text search}
+\begin{Prompt}
+Apply the edit to the docs. Do NOT perform the full-text search yet.
+\end{Prompt}
+
+\promptheading{P3.4}{Organise the scripts}
+\begin{Prompt}
+Organise the `coding` dir by gates
+\end{Prompt}
+
+\promptheading{P3.5}{Preserve useful data from temporary backups}
+\begin{Prompt}
+Clean up the `temp/backup`. If any data should persist for the rest of the project, move it under `results`.
+\end{Prompt}
+
+\promptheading{P3.6}{Organise the results}
+\begin{Prompt}
+Organize the other files in the results folder too.
+\end{Prompt}
+
+\promptheading{P3.7}{Write the session log}
+\begin{Prompt}
+Write a log summary and save it to “doc/ai-log-summaries”. Document things that will be relevant to the research note according to “doc/old-contexts/0-project-guidelines.md”.
+\end{Prompt}
+
+\promptheading{P3.8}{Limit the log to this session and record exact messages}
+\begin{Prompt}
+Rewrite the log summary. You should only cover contents that was planned and executed during this phase / AI session. E.g., "target journal and length" is not covered here in this part. Also note the datetime where the conversation started. Record the exact user message.
+\end{Prompt}
+
+\subsection*{4. IMF-dependent cluster-mass estimation}
+
+\promptheading{P4.1}{Start the estimator analysis}
+\begin{Prompt}
+Understand the project. Identify "Quantify the circularity" from the remaining task. Run this as a long task.
+\end{Prompt}
+\emph{Clarification choices (verbatim labels):}
+\begin{Prompt}
+Yes, read all listed
+Deterministic re-derivation
+Decide after reading W13
+Full gate 4 package (Recommended)
+Yes, pre-register (Recommended)
+Under ~10 min
+\end{Prompt}
+
+\promptheading{P4.2}{Ask for the next step}
+\begin{Prompt}
+Tell me briefly what will be the next step for the project?
+\end{Prompt}
+
+\promptheading{P4.3}{Write the session log}
+\begin{Prompt}
+Write a log summary and save it to “doc/ai-log-summaries”. Document things that will be relevant to the research note according to “doc/old-contexts/0-project-guidelines.md”. You should only cover contents that was planned and executed during this phase / AI session. Also note the date where the conversation started. Record the exact user message. Use “doc/ai-log-summaries/3-gate3-selection-and-claim-revision.md” as an example.
+\end{Prompt}
+
+\subsection*{5. Hierarchical modelling and age}
+
+\promptheading{P5.1}{Start the model comparison}
+\begin{Prompt}
+Understand the project. Identify "Hierarchical Bayesian H0–H3 with age" from the remaining task. Run this as a long task.
+\end{Prompt}
+\emph{Clarification choices (verbatim labels):}
+\begin{Prompt}
+Yes, read the needed modules (Recommended)
+W13 primary, M&C robustness (Recommended)
+Cut ≤5 Myr primary + drift model (Recommended)
+pip install dynesty; BF primary, LOO as check (Recommended)
+Catalogue + mass splits (Recommended)
+\end{Prompt}
+
+\promptheading{P5.2}{Resume after an interruption (same message sent twice)}
+\begin{Prompt}
+You were interruptted for reaching free usage limit. Continue your work.
+\end{Prompt}
+
+\promptheading{P5.3}{Connect the results to the paper's conclusion}
+\begin{Prompt}
+briefly me tell how our findings in gates 3 to 5 affect our paper's direction / conclusion; and then tell me what's the next step for the project?
+\end{Prompt}
+
+\promptheading{P5.4}{Archive material for later work}
+\begin{Prompt}
+Clean up the `temp` folder. Archive any contexts relevant for future works, paper writing or documentation.
+\end{Prompt}
+
+\promptheading{P5.5}{Write the session log}
+\begin{Prompt}
+Write a log summary and save it to “doc/ai-log-summaries”. Document things that will be relevant to the research note according to “doc/old-contexts/0-project-guidelines.md”. You should only cover contents that was planned and executed during this phase / AI session. Also note the date where the conversation started. Record the exact user message. Use “doc/ai-log-summaries/3-gate3-selection-and-claim-revision.md” as an example.
+\end{Prompt}
+
+\subsection*{6. Full-text verification and reference ledger}
+
+\promptheading{P6.1}{Supply the provisional conclusion and ask about full-text access}
+\begin{Prompt}
+Understand the project and then take a look at the conclusion by AI in the last session:
+
+The paper’s conclusion should be that the high-mass deficit survives the two observational explanations we tested, but it does not identify a unique sampling law.
+* Gate 3: The tested catalogue-selection model cannot explain the deficit.
+* Gate 4: Correcting the IMF-based cluster-mass estimator and its error treatment closes about 22% of the gap; the estimator correction alone closes about 4%.
+* Gate 5: A mass-dependent upper IMF limit fits the full young W13 sample best, but its advantage comes mainly from lower-mass clusters. Above 10^3\,M_\odot, it is effectively tied with random sampling, and no fitted model clears the preregistered deficit threshold. The tested age drift does not change that conclusion.
+Next step: Verify the key literature claims against the full texts, starting with Zinnkann et al. (2026), then choose the target journal and draft the paper around the distinction between what fits the catalogue overall and what explains the high-mass deficit.
+
+Before we start the full-text analysis, tell me if we can find the full text on NASA Astrophysics Data System (ADS). I have a token for API calls to this library.
+\end{Prompt}
+
+\promptheading{P6.2}{Check whether other resources are needed}
+\begin{Prompt}
+So, is the full-text verification task immediately feasible? Or do we need other resources
+\end{Prompt}
+
+\promptheading{P6.3}{Commission the audit}
+\begin{Prompt}
+Ok. I want you to perform the full-text verification, write down the findings in a bibliography (brief summary and useful findings from each paper), and verify our current claims against literature. You can look at "doc/old-contexts/1-literature-review-context.md" for contexts of the noted literature. Perform as a long task.
+\end{Prompt}
+\emph{Clarification choices (verbatim labels):}
+\begin{Prompt}
+Core and claim-bearing (Recommended)
+Under doc/ (Recommended)
+\end{Prompt}
+
+\promptheading{P6.4}{Update the project summary after moving the plan}
+\begin{Prompt}
+I manually cleaned up the temp folder. You can now find the plan in `doc/plans/full-text-verification-plan.md`.  Please update `contexts/0-condensed-context.md` in the remaining task section.
+\end{Prompt}
+
+\promptheading{P6.5}{Ask what the ledger would involve}
+\begin{Prompt}
+What works are required to make the reference ledger?
+\end{Prompt}
+
+\promptheading{P6.6}{Commission the ledger}
+\begin{Prompt}
+Make the reference ledger, do it as a long task.
+\end{Prompt}
+\emph{Clarification choices (verbatim labels):}
+\begin{Prompt}
+Use the bibliography (Recommended)
+Use local token (Recommended)
+\end{Prompt}
+
+\promptheading{P6.7}{Ask for the next step}
+\begin{Prompt}
+What's the next step?
+\end{Prompt}
+
+\promptheading{P6.8}{Write the session log}
+\begin{Prompt}
+Write a log summary and save it to “doc/ai-log-summaries”. Document things that will be relevant to the research note according to “doc/old-contexts/0-project-guidelines.md”. You should only cover contents that was planned and executed during this phase / AI session. Also note the date where the conversation started. Record the exact user message. Use “doc/ai-log-summaries/3-gate3-selection-and-claim-revision.md” as an example.
+\end{Prompt}
+
+\subsection*{7. Journal, article type and length}
+
+\promptheading{P7.1}{Start the journal comparison}
+\begin{Prompt}
+understand the project; then start choosing target journal + article type. do as long task.
+\end{Prompt}
+\emph{Clarification choices (verbatim labels):}
+\begin{Prompt}
+Course essay model (Recommended)
+Use project constraints (Recommended)
+\end{Prompt}
+
+\promptheading{P7.2}{Record the decision}
+\begin{Prompt}
+Please update `contexts/0-condensed-context.md` accordingly
+\end{Prompt}
+
+\promptheading{P7.3}{Move the plan and update the checklist}
+\begin{Prompt}
+Move the plan into `doc/` and link the plan location to the checklist.
+\end{Prompt}
+
+\promptheading{P7.4}{Write the session log (same message sent twice)}
+\begin{Prompt}
+Write a log summary and save it to “doc/ai-log-summaries”. Document things that will be relevant to the research note according to “doc/old-contexts/0-project-guidelines.md”. You should only cover contents that was planned and executed during this phase / AI session. Also note the date where the conversation started. Record the exact user message. Use “doc/ai-log-summaries/3-gate3-selection-and-claim-revision.md” as an example.
+\end{Prompt}
+
+\subsection*{8. Manuscript drafting and revision}
+
+\promptheading{P8.1}{Draft the manuscript to the agreed format and length}
+\begin{Prompt}
+Understand the project. Now, we want to start drafting the paper inside `latex/main.tex`. Refer to `doc/journal-selection-plan.md` for the target paper length and format. Perform this drafting task as a long task.
+\end{Prompt}
+\emph{Clarification choices (verbatim labels):}
+\begin{Prompt}
+Full first draft (Recommended)
+Targeted files (Recommended)
+\end{Prompt}
+
+\promptheading{P8.2}{Correct the author details}
+\begin{Prompt}
+My SID is `20961781`. Replace the name with my full name `Hui Hoi Hung` ("Hui" is my surname).
+\end{Prompt}
+
+\promptheading{P8.3}{Proofread for academic style}
+\begin{Prompt}
+Proofread the paper critically and identify the parts that do not comply with academic research writing styles. Correct them and report the correction accordingly. As an example, in the Discussion section, you wrote "Why is the high-mass result difficult to interpret? A maximum contains no direct information on the rank or spacing of the next-most-massive members. ". The use of rhetorical questions is inappropriate for a research paper.
+\end{Prompt}
+
+\promptheading{P8.4}{Diagnose slow figure rendering}
+\begin{Prompt}
+I notice that the compiled paper struggles to load on some pages. I find that it is due to the very complicate `figures/fig6_bayes.pdf`. Find a workaround to solve it. My suggestion is to compress the PDF before attachment, but you may suggesr other solutions if suitable
+\end{Prompt}
+
+\promptheading{P8.5}{Restore the bibliography}
+\begin{Prompt}
+The reference section is missing from the compiled paper. Investigate and fix.
+\end{Prompt}
+
+\promptheading{P8.6}{Check the build-on-save configuration}
+\begin{Prompt}
+I am currently using this vscode extension to automatically generate PDF from latex on save. Investigate if we can configure it to properly include references in generated files. This is to prevent accidentally generating and submitting incorrect paper.
+
+```
+Name: LaTeX Workshop
+Id: James-Yu.latex-workshop
+Description: Boost LaTeX typesetting efficiency with preview, compile, autocomplete, colorize, and more.
+Version: 10.20.1
+Publisher: James Yu
+VS Marketplace Link: https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop
+```
+\end{Prompt}
+
+\promptheading{P8.7}{Assess the paper against the course rubric}
+\begin{Prompt}
+Evaluate the current paper against the marking scheme. Ignore the items that concern the research notes instead of the research paper.
+\end{Prompt}
+
+\promptheading{P8.8}{Check whether the existing research is enough}
+\begin{Prompt}
+Are these suggestions feasible only by modifying the paper and not by extensive coding / research efforts?
+\end{Prompt}
+
+\promptheading{P8.9}{Approve the manuscript revisions}
+\begin{Prompt}
+May you apply the revisions to the manuscript now? thx
+\end{Prompt}
+
+\promptheading{P8.10}{Keep the supporting archive and record a future link update}
+\begin{Prompt}
+For the supporting evidence, I think it will be more suitable to provide a Github link. However, I will prefer doing it at the end of the project. Keep the zip file and the current "DATA AVAILABILITY" section for now, but add a TODO item to context to update the paper when the link is ready.
+\end{Prompt}
+
+\promptheading{P8.11}{Ask about remaining drafting work}
+\begin{Prompt}
+Are there other remaining items for the paper drafting stage?
+\end{Prompt}
+
+\promptheading{P8.12}{Group the manuscript files}
+\begin{Prompt}
+Group every "latex/*" files into "latex/paper/*". 
+\end{Prompt}
+
+\promptheading{P8.13}{Mark drafting complete}
+\begin{Prompt}
+Update contexts/0-condensed-context.md. Tick drafting as done.
+\end{Prompt}
+
+\promptheading{P8.14}{Write the session log}
+\begin{Prompt}
+Write a log summary and save it to “doc/ai-log-summaries”. Document things that will be relevant to the research note according to “doc/old-contexts/0-project-guidelines.md”. You should only cover contents that was planned and executed during this phase / AI session. Also note the date where the conversation started. Record the exact user message. Use “doc/ai-log-summaries/3-gate3-selection-and-claim-revision.md” as an example.
+\end{Prompt}
+
+\end{document}
