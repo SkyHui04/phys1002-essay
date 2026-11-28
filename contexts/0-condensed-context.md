@@ -195,10 +195,10 @@ Run order and timings for Gate 3 are in `contexts/1-gate3-selection-model.md` §
     against the full-text literature. The six-page appendix contains 53 entries
     from the [AI session summaries](../doc/ai-log-summaries) and labels early
     requests preserved only in paraphrase.
-12. **TODO — GitHub link for supporting evidence (end of project).** Keep
-    `latex/paper/supporting-materials.zip` and the current Data availability statement
-    for now. Once the GitHub link is ready and accessible to the marker, update
-    Data availability in `latex/paper/main.tex` to point to it and rebuild the paper.
+12. ~~**GitHub link for supporting evidence.**~~ **Done.** The Data availability
+    statement in `latex/paper/main.tex` links to the
+    [public repository](https://github.com/SkyHui04/phys1002-essay). The paper was
+    rebuilt and the root submission copy, `research-paper.pdf`, was updated.
 
 ---
 
