@@ -1,0 +1,43 @@
+# Local Python environments, secrets, and caches
+/.venv/
+/venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Editor and operating-system files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+
+# Regenerable simulation caches, superseded outputs, and downloaded sources
+/results/cache/
+/results/archive/
+/data/raw/
+/figures/validation/
+
+# Local working material
+/temp/
+
+# Course submission copies and LaTeX build files
+/PHYS1002_Research_Essay_Guidelines.pdf
+/latex/notes/
+/latex/paper/main.tex
+/latex/paper/main.pdf
+/latex/paper/supporting-materials.zip
+/latex/**/*.aux
+/latex/**/*.bbl
+/latex/**/*.blg
+/latex/**/*.fdb_latexmk
+/latex/**/*.fls
+/latex/**/*.log
+/latex/**/*.out
+/latex/**/*.synctex.gz
+/latex/**/*.toc

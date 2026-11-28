@@ -1,0 +1,10 @@
+scenario,model,n_rep,am_true,am_median,am_p05,am_p95,frac_sign_correct,bf_median,delta_recovered,delta_truth
+null (a=0),M1,20,0.0,-0.348,-0.714,0.248,0.2,,,
+physical threshold,M1,5,1.5,1.478,1.294,1.686,1.0,4.0772004042337084e+21,0.635,
+physical threshold,M1,5,1.5,1.499,1.327,1.671,1.0,9.554999330775406e+22,0.641,
+physical threshold,M1,5,1.5,1.41,1.206,1.615,1.0,7848438839319413.0,0.626,
+physical threshold,M1,5,1.5,1.628,1.43,1.835,1.0,1.1660510420552951e+23,0.578,
+physical threshold,M1,5,1.5,1.413,1.249,1.605,1.0,7.936387139640086e+19,0.683,
+anti-selection,M1,3,-1.5,-0.503,-0.98,-0.189,0.95,0.886,nan,
+anti-selection,M1,3,-1.5,-1.055,-2.05,0.038,0.83,0.566,nan,
+anti-selection,M1,3,-1.5,-0.213,-1.05,0.205,0.67,0.289,nan,

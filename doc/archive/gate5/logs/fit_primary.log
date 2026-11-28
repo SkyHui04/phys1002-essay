@@ -1,0 +1,7 @@
+sample: 120 clusters, age <= 5 Myr
+H0     lnZ= -15.226+-0.09  lap= -17.722  is= -15.197  WAIC=   27.89  Delta=0.360[0.311,0.410]  acc=0.61  1179s
+H1     lnZ= -12.074+-0.08  lap= -12.137  is= -12.097  WAIC=   23.97  Delta=0.421[0.364,0.484]  acc=0.65  738s
+H2     lnZ=  -3.404+-0.11  lap= -10.645  is=  -3.662  WAIC=    1.79  Delta=0.219[0.166,0.291]  acc=0.58  418s
+H0age  lnZ= -14.593+-0.09  lap= -17.248  is= -14.597  WAIC=   27.38  Delta=0.361[0.315,0.412]  acc=0.55  403s
+
+wrote /Users/skyhui/PycharmProjects/phys1002-essay/results/gate5/evidence.csv

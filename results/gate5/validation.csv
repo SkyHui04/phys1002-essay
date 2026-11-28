@@ -1,0 +1,21 @@
+gate,quantity,value,target,passed,note
+V1,median u engine,0.2353,0.2351 +/- 0.002,True,
+V1,median u KernelCDF (125),0.2351,0.2351,True,
+V1,Delta engine,0.0853,0.0857 +/- 0.003,True,
+V1,Delta KernelCDF (125),0.0857,0.0857,True,
+V1,max |u_engine - u_published|,0.0064,< 0.01,True,
+V1,"corr(u_engine, u_published)",0.999987,> 0.999,True,
+V1,KS p (engine),6.83e-11,< 1e-3,True,
+V1,published 127-cluster median u,0.2351,0.2351 (pit_core self-test),True,context: full 127-cluster sample
+V2,"max|D - node| at (2.35,1.9)",0.00e+00,< 1e-6,True,
+V2,"max|D - node| at (2.0,1.3)",0.00e+00,< 1e-6,True,
+V2,"max|D - node| at (2.7,2.5)",0.00e+00,< 1e-6,True,
+V3,"Delta lnL at (a=2.569, logMup=1.925)",-0.231,< 0.6 if within 10 of max,True,"interp -13.4, direct -13.2 +/- 0.19, -1 vs max"
+V3,"Delta lnL at (a=2.481, logMup=1.875)",-0.227,< 0.6 if within 10 of max,True,"interp -12.5, direct -12.3 +/- 0.21, -0 vs max"
+V3,"Delta lnL at (a=2.555, logMup=1.880)",-0.447,< 0.6 if within 10 of max,True,"interp -13.6, direct -13.2 +/- 0.16, -1 vs max"
+V3,"Delta lnL at excluded (a=2.2, logMup=2.1)",2.39,reported (excluded),True,"interp -58.2, -46 vs max"
+V3,"Delta lnL at (a=2.09, logMup=1.54)",-5.39,reported (excluded),True,"interp -53.8, direct -48.4 +/- 0.13, -42 vs max"
+V3,nodes within 10 of the maximum,48,reported,True,the region V3 has to certify
+V4,max relative error,3.07e-04,< 1e-3,True,
+V5,"lnL(H0) - lnL(H2, beta=0)",0.00e+00,< 1e-3,True,
+V6,Delta with per-cluster sigma_M,0.1008,"reported, not gated",True,same direction as Gate 4 M0' (0.142)

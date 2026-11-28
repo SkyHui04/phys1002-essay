@@ -1,0 +1,10 @@
+quantity,value,note
+n_prior_draws,300,"alpha ~ N(2.35,0.15) on [2,2.7]; logMup ~ U[1.3,2.5]"
+delta_median,0.1399,"Delta of synthetic catalogues evaluated at (2.35,150)"
+delta_q05,0.0038,
+delta_q95,0.8647,
+delta_q16,0.0106,
+delta_q84,0.5672,
+observed_delta,0.0959,"same age-cut clusters as simulations, global 0.249 kernel"
+observed_percentile,41.0,percentile of the observed Delta in the prior predictive
+frac_ks_p_lt_005,0.897,fraction of prior-predictive catalogues that would 'reject' H0

@@ -1,0 +1,32 @@
+catalogue,duplicate_group,uid,name,M_ecl,m_max,keep,exclusion_reason
+MaschbergerClarke2008,IC 348,M004,IC 348,86.76,6.0,False,repeated_measurement
+MaschbergerClarke2008,IC 348,M005,IC 348,95.4,5.9,True,
+MaschbergerClarke2008,IRAS 02575+6017,M017,IRAS 02575+6017,75.6,14.0,False,repeated_measurement
+MaschbergerClarke2008,IRAS 02575+6017,M018,IRAS 02575+6017,91.44,14.0,True,
+MaschbergerClarke2008,IRAS 02593+6016,M019,IRAS 02593+6016,27.72,19.0,False,repeated_measurement
+MaschbergerClarke2008,IRAS 02593+6016,M020,IRAS 02593+6016,33.48,17.5,True,
+MaschbergerClarke2008,Mon R2,M009,Mon R2,193.68,10.0,False,repeated_measurement
+MaschbergerClarke2008,Mon R2,M010,Mon R2,564.48,10.0,True,
+MaschbergerClarke2008,NGC 2024,M006,NGC 2024,520.92,20.0,True,
+MaschbergerClarke2008,NGC 2024,M007,NGC 2024,141.12,20.0,False,repeated_measurement
+MaschbergerClarke2008,NGC 6530,M012,NGC 6530,511.56,20.0,False,repeated_measurement
+MaschbergerClarke2008,NGC 6530,M013,NGC 6530,841.32,80.0,True,
+MaschbergerClarke2008,NGC 7129,M045,NGC 7129,23.76,10.0,False,repeated_measurement
+MaschbergerClarke2008,NGC 7129,M046,NGC 7129,25.2,10.0,False,repeated_measurement
+MaschbergerClarke2008,NGC 7129,M047,NGC 7129,29.52,10.0,False,repeated_measurement
+MaschbergerClarke2008,NGC 7129,M048,NGC 7129,31.68,10.0,True,
+Weidner2013,Cha I,W002,Cha I 3,4.0,0.9,False,nested_aperture:Cha I
+Weidner2013,Cha I,W014,Cha I 2,20.0,3.0,False,nested_aperture:Cha I
+Weidner2013,Cha I,W028,Cha I 1,40.0,3.0,False,nested_aperture:Cha I
+Weidner2013,Cha I,W043,Cha I (whole field),80.0,5.0,True,
+Weidner2013,IC 348,W001,IC 348 2,3.0,0.5,False,nested_aperture:IC 348
+Weidner2013,IC 348,W054,IC 348 1,126.0,4.0,True,
+Weidner2013,Taurus-Auriga,W004,Taurus-Auriga 7,8.0,1.1,False,nested_aperture:Taurus-Auriga
+Weidner2013,Taurus-Auriga,W005,Taurus-Auriga 8,8.0,1.1,False,nested_aperture:Taurus-Auriga
+Weidner2013,Taurus-Auriga,W006,Taurus-Auriga 6,11.0,1.8,False,nested_aperture:Taurus-Auriga
+Weidner2013,Taurus-Auriga,W007,Taurus-Auriga 3,13.0,3.0,False,nested_aperture:Taurus-Auriga
+Weidner2013,Taurus-Auriga,W009,Taurus-Auriga 5,16.0,2.5,False,nested_aperture:Taurus-Auriga
+Weidner2013,Taurus-Auriga,W011,Taurus-Auriga 2,16.0,3.0,False,nested_aperture:Taurus-Auriga
+Weidner2013,Taurus-Auriga,W012,Taurus-Auriga 4,18.0,2.5,False,nested_aperture:Taurus-Auriga
+Weidner2013,Taurus-Auriga,W016,Taurus-Auriga 1,22.0,3.0,False,nested_aperture:Taurus-Auriga
+Weidner2013,Taurus-Auriga,W053,Taurus-Auriga (whole field),112.0,3.2,True,

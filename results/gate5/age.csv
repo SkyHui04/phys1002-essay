@@ -1,0 +1,9 @@
+check,quantity,value,error,in_sigma,note
+cut_vs_full,alpha,0.0169,0.0495,0.34,"all-125 mean minus age<=5 mean, in posterior sd"
+cut_vs_full,logMup,0.0023,0.0639,0.04,"all-125 mean minus age<=5 mean, in posterior sd"
+cut_vs_full,sig_int,-0.0008,0.0346,-0.02,"all-125 mean minus age<=5 mean, in posterior sd"
+drift,eta,0.124,0.071,1.75,dex of log m_max per dex of age; + = older is lower
+pit_vs_age,slope_z_per_dex[all],-0.522,0.221,-2.36,n=120; negative = older clusters have lower u
+pit_vs_age,spearman_p[all],0.0096,,-0.236,rho=-0.236
+pit_vs_age,slope_z_per_dex[M_ecl>1e3],-1.399,0.556,-2.51,n=50; negative = older clusters have lower u
+pit_vs_age,spearman_p[M_ecl>1e3],0.0068,,-0.378,rho=-0.378

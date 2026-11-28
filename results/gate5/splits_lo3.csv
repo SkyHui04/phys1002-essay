@@ -1,0 +1,4 @@
+model,n,npar,lnz_nested,lnz_err,lnz_laplace,lnz_is,ess_is,waic,p_waic,lnL_map,logpost_map,clip_frac,clip_frac_max,delta_pp_q16,delta_pp_q50,delta_pp_q84,ks_p_med,acceptance,tau,seconds,map_alpha,map_logMup,map_sig_int,subset,dlnz_vs_H0,bf_vs_H0,map_beta
+H0,70,3,-6.626,0.084,-51.113,-6.677,29100.0,9.76,1.68,-2.69,-0.6,0.0,0.0,nan,nan,nan,0.28,0.615,44.3,683.9,2.2767,1.4784,0.0,lo3,0.0,1.0,
+H1,70,3,-1.505,0.091,-1.861,-1.532,32825.0,1.05,3.54,3.11,4.57,0.0,0.0,nan,nan,nan,0.179,0.641,36.2,655.4,2.1959,1.5182,0.1302,lo3,5.121,167.5028,
+H2,70,4,1.021,0.123,-6.695,0.876,21621.0,-11.96,1.62,9.12,9.75,0.002,0.043,nan,nan,nan,0.51,0.549,54.6,573.4,2.1087,1.5384,0.0097,lo3,7.647,2094.3531,0.331

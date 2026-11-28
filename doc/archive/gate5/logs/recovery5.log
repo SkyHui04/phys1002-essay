@@ -1,0 +1,31 @@
+96 refits in 471s
+  H0 set0 H0   alpha    bias=   0.004 sd= 0.0517
+  H0 set0 H0   logMup   bias=  0.0218 sd= 0.0634
+  H0 set0 H0   sig_int  bias= -0.0322 sd= 0.0565
+  H0 set0 H2   alpha    bias=  0.0103 sd= 0.0462
+  H0 set0 H2   logMup   bias=  0.0226 sd= 0.0608
+  H0 set0 H2   sig_int  bias= -0.0397 sd= 0.0538
+  H0 set0 H2   beta     bias=  0.0154 sd= 0.0748
+  H0 set1 H0   alpha    bias= -0.0044 sd=  0.061
+  H0 set1 H0   logMup   bias=  -0.004 sd= 0.0605
+  H0 set1 H0   sig_int  bias= -0.0117 sd= 0.0612
+  H0 set1 H2   alpha    bias= -0.0402 sd= 0.0748
+  H0 set1 H2   logMup   bias= -0.0843 sd=  0.221
+  H0 set1 H2   sig_int  bias=  0.0173 sd= 0.0709
+  H0 set1 H2   beta     bias=   0.042 sd= 0.1707
+  H0 set2 H0   alpha    bias=  0.0229 sd= 0.0628
+  H0 set2 H0   logMup   bias=  0.0274 sd= 0.0224
+  H0 set2 H0   sig_int  bias= -0.0108 sd= 0.0432
+  H0 set2 H2   alpha    bias=  0.0061 sd=  0.067
+  H0 set2 H2   logMup   bias=  0.0124 sd= 0.0556
+  H0 set2 H2   sig_int  bias= -0.0064 sd= 0.0428
+  H0 set2 H2   beta     bias=  0.0261 sd= 0.0666
+  H2 set0 H0   alpha    bias=  0.1588 sd= 0.0419
+  H2 set0 H0   logMup   bias=  0.2829 sd= 0.0791
+  H2 set0 H0   sig_int  bias= -0.0297 sd= 0.0379
+  H2 set0 H2   alpha    bias=   0.022 sd= 0.1036
+  H2 set0 H2   logMup   bias=   0.064 sd= 0.1529
+  H2 set0 H2   sig_int  bias= -0.0079 sd= 0.0345
+  H2 set0 H2   beta     bias= -0.0506 sd= 0.0948
+
+wrote /Users/skyhui/PycharmProjects/phys1002-essay/results/gate5/recovery.csv, /Users/skyhui/PycharmProjects/phys1002-essay/results/gate5/recovery_summary.csv (471s)
